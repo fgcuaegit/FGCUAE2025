@@ -17,11 +17,14 @@ public class Barrier implements Subsystem {
 
     private final DcMotorEx barrier;
 
+    private final Servo release;
+
     public Barrier(HardwareMap hardwareMap, Telemetry telemetry) {
         barrier = hardwareMap.get(DcMotorEx.class, "barrier");
+        release = hardwareMap.get(Servo.class, "release");
 
         barrier.setDirection(DcMotorEx.Direction.FORWARD);
-
+        release.setDirection(Servo.Direction.FORWARD);
         barrier.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER);
 
 
@@ -39,6 +42,14 @@ public class Barrier implements Subsystem {
         barrier.setPower(-1);
 
 
+    }
+
+    public void hold() {
+        release.setPosition(0.5);
+    }
+
+    public void release() {
+        release.setPosition(0);
     }
 
 }

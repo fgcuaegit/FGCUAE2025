@@ -18,7 +18,7 @@ public class Climb implements Subsystem {
         lClimb.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER); // or WITH_ENCODER if needed
 
         rClimb = hardwareMap.get(DcMotorEx.class, "rClimb");
-        rClimb.setDirection(DcMotorEx.Direction.REVERSE); // REVERSE if needed
+        rClimb.setDirection(DcMotorEx.Direction.FORWARD); // REVERSE if needed
         rClimb.setZeroPowerBehavior(DcMotorEx.ZeroPowerBehavior.BRAKE);
         rClimb.setMode(DcMotorEx.RunMode.RUN_WITHOUT_ENCODER); // or WITH_ENCODER if needed
     }

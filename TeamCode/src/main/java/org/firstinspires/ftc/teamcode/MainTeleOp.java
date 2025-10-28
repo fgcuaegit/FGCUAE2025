@@ -68,6 +68,14 @@ public class MainTeleOp extends LinearOpMode {
                 barrier.stop();
             }
 
+            if (gamepad1.left_trigger > 0.1) {
+                barrier.release();
+            }
+
+            if (gamepad1.left_stick_button) {
+                barrier.hold();
+            }
+
             // ---------------- TELEMETRY ----------------
             telemetry.addData("Drive Speed Mode", speedMode);
             telemetry.addData("Intake", intakeReverse ? "REVERSING" : (intakeForward ? "FORWARD" : "OFF"));
